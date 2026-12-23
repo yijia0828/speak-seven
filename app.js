@@ -45,7 +45,7 @@ $('listen').onclick=()=>{
  u.onerror=()=>{$('status').textContent='朗读不可用，请检查英文语音设置'}
  speechSynthesis.speak(u)
 }
-function lock(value){document.querySelectorAll('nav button,#listen,#record,#timer').forEach(b=>b.disabled=value)}
+function lock(value){document.querySelectorAll('nav button,#listen,#record,#timer,#coach button,#cards button').forEach(b=>b.disabled=value)}
 function stop(){
  clearInterval(interval);interval=null
  if(rec?.state==='recording')rec.stop()

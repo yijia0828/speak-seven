@@ -2,12 +2,37 @@
 <title>Speak Seven · 七天开口练习</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:3vw 5vw 60px;max-width:1080px;color:#182e2c;background:#f6f5ee;font:16px/1.7 system-ui}header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}b{letter-spacing:2px}button,input,textarea{font:inherit;border:1px solid #c7d0c9;border-radius:12px;background:white;color:inherit;padding:9px 15px}button{cursor:pointer}button:hover{outline:2px solid #dc913a}nav{margin:24px 0}nav button{flex:1;padding:9px 5px}button.active,#record{background:#134b43;color:white}section{padding:clamp(18px,4vw,42px);border-radius:24px;background:white;margin:16px 0}h1,h2,p{margin:8px 0}h1{font-size:28px}h2{font: bold clamp(28px,4vw,46px)/1.2 Georgia;margin:22px 0}small,#status{color:#47645e}#clock{font:24px monospace}details{margin-top:18px;padding:15px;background:#eff4ee;border-radius:12px}summary{cursor:pointer;font-weight:bold}#transfer{background:#fff1d9}input{width:88px}textarea{width:100%}audio{max-width:100%}#compare{white-space:pre-wrap}button:disabled{opacity:.5;cursor:default}
+
+#coach{background:#e3f0e8;padding:18px;border-radius:18px;margin:20px 0;overflow-wrap:anywhere}
+#coach textarea{margin:10px 0}#coach button,#book button{padding:9px 12px}
+#coach details{background:white}#log{max-height:36vh;overflow:auto}
+#log p,article{background:white;border-radius:14px;padding:12px}
+#log .fix,article{background:#fff5dc}
+#log .me{background:#134b43;color:white;margin-left:12%}
+#book{overflow-wrap:anywhere}article{margin:12px 0}article details{background:transparent;padding:0}
+#hang{background:#9f382d;color:white}#state{font-size:15px}
+a{color:#185649}button{touch-action:manipulation}
 </style>
 <header><b>◒ SPEAK SEVEN</b><button id="export">导出复习笔记 ↓</button></header>
 <nav></nav>
 <section>
 <small id="count"></small><h1 id="title"></h1><p id="focus"></p>
 <h2 lang="en" id="prompt"></h2>
+<div id="coach">
+<div class="row"><b>AI 口语陪练</b><a href="#book" id="badge">我的错题</a></div>
+<div id="log" aria-live="polite"></div>
+<p id="state" role="status">试着回答上面的问题。先说一句，再看改法。</p>
+<div class="row"><button class="active" id="talk">开始说话</button><button id="hear">听问题</button><button id="reset">重来</button></div>
+<textarea rows="2" id="answer" maxlength="1200" aria-label="你的回答" placeholder="也可以打字或用键盘听写…"></textarea>
+<div class="row"><button id="check">本机纠错</button><button id="send" hidden>发送给 AI</button></div>
+<small>本机模式仅查常见句型。听写和朗读可能由浏览器联网处理。识别有误可编辑后再提交。</small>
+<details id="cloud"><summary>开启 AI 对话 · Puter 登录</summary>
+<p>连接后可发送文字获取英文回答和中文纠错。实时通话需付费套餐，最长 5 分钟，切到后台即结束。</p>
+<small>文字模式发送最近 4 轮对话。通话会把麦克风音频发给 Puter 和模型服务商，每次发言还会提交转写文字进行 AI 纠错。两项均消耗你的账户额度，可能收费。请勿透露隐私。</small>
+<div class="row"><button id="connect">加载 Puter</button><button id="call" hidden>连接付费通话</button></div>
+</details>
+<button id="hang" hidden>结束通话</button>
+</div>
 <div class="row"><button id="record">● 开始录音</button><span id="clock">00:00</span><button id="timer">仅计时</button></div>
 <p id="status" role="status"></p><div id="clips"></div>
 <details><summary>说完再看追问</summary><p id="follow"></p></details>
@@ -21,5 +46,8 @@
 <textarea id="note" rows="4" aria-label="复习笔记"></textarea>
 <p id="save"></p><div id="compare"></div>
 </section>
-<small>录音只留在当前页面，刷新前请下载。文字与数字保存在当前浏览器，请定期导出。示范朗读使用浏览器语音，部分设备可能联网。</small>
-<script src="days.js"></script><script src="app.js"></script></html>
+<small>自练录音只留在当前页面，刷新前请下载。文字与数字保存在当前浏览器，请定期导出。示范朗读使用浏览器语音，部分设备可能联网。</small>
+<section id="book"><div class="row"><b>我的错题本</b><a href="#coach">返回对话 ↑</a></div>
+<p id="stats"></p><small>先自己改，再展开答案。记住后按 1、3、7 天复习。错题仅保存在此浏览器，转写或建议有误可删除。</small>
+<div id="cards"></div><button id="download">导出错题 ↓</button><p id="warn" role="status"></p></section>
+<script src="days.js"></script><script src="app.js?v=2"></script><script src="coach.js?v=2"></script></html>
