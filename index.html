@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speak Seven · 七天开口练习</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw 5vw 60px;max-width:1080px;color:#182e2c;background:#f6f5ee;font:16px/1.7 system-ui}header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}b{letter-spacing:2px}button,input,textarea{font:inherit;border:1px solid #c7d0c9;border-radius:12px;background:white;color:inherit;padding:9px 15px}button{cursor:pointer}button:hover{outline:2px solid #dc913a}nav{margin:24px 0}nav button{flex:1;padding:9px 5px}button.active,#record{background:#134b43;color:white}section{padding:clamp(18px,4vw,42px);border-radius:24px;background:white;margin:16px 0}h1,h2,p{margin:8px 0}h1{font-size:28px}h2{font: bold clamp(28px,4vw,46px)/1.2 Georgia;margin:22px 0}small,#status{color:#47645e}#clock{font:24px monospace}details{margin-top:18px;padding:15px;background:#eff4ee;border-radius:12px}summary{cursor:pointer;font-weight:bold}#transfer{background:#fff1d9}input{width:88px}textarea{width:100%}audio{max-width:100%}#compare{white-space:pre-wrap}button:disabled{opacity:.5;cursor:default}
+</style>
+<header><b>◒ SPEAK SEVEN</b><button id="export">导出复习笔记 ↓</button></header>
+<nav></nav>
+<section>
+<small id="count"></small><h1 id="title"></h1><p id="focus"></p>
+<h2 lang="en" id="prompt"></h2>
+<div class="row"><button id="record">● 开始录音</button><span id="clock">00:00</span><button id="timer">仅计时</button></div>
+<p id="status" role="status"></p><div id="clips"></div>
+<details><summary>说完再看追问</summary><p id="follow"></p></details>
+<details><summary>对照示范 · 朗读三遍，合上重说</summary><p id="example"></p><button id="listen">听示范 ↗</button><p id="drill"></p></details>
+<details id="transfer"><summary>换个场景 · 不看示范再答一次</summary><p id="new"></p></details>
+</section>
+<section><b>REPLAY / 回听记录</b><p>只评第一次回答的前 60 秒。每完成一项计 1 分，最多 4 分。</p>
+<p>① 直接回答　② 一个具体细节　③ 原因、感受或结果　④ 自然反问或确认信息</p>
+<div class="row"><label>完成项 <input id="score" type="number" min="0" max="4"></label><label>停顿 ≥ 2 秒的次数 <input id="pause" type="number" min="0"></label></div>
+<p>记录原句、改法和明天要复述的一句。换题表现也可以写在这里。</p>
+<textarea id="note" rows="4" aria-label="复习笔记"></textarea>
+<p id="save"></p><div id="compare"></div>
+</section>
+<small>录音只留在当前页面，刷新前请下载。文字与数字保存在当前浏览器，请定期导出。示范朗读使用浏览器语音，部分设备可能联网。</small>
+<script src="days.js"></script><script src="app.js"></script></html>
